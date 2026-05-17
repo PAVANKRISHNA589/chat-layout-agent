@@ -1,0 +1,48 @@
+# Chat-based Layout Agent Implementation Plan
+
+This plan details the implementation of a web application that acts as a chat-based layout agent. The application will allow users to converse with an LLM to automatically modify a design layout JSON, and provide a real-time preview of the changes.
+
+## Goal Description
+Build a web application where users can input natural language instructions to update a design layout JSON. The app will integrate with an LLM to parse the intent and intelligently update the layout parameters (x, y, width, height, canvas size). It will feature a chat interface, a JSON viewer, and a wireframe preview to visualize the layout.
+
+## User Review Required
+> [!IMPORTANT]
+> **LLM API Selection:** To evaluate the layout reasoning and JSON transformation, we need a real LLM. I plan to build the app so it accepts a **Google Gemini API Key** (or an OpenAI API Key) in the UI. Is it acceptable to require an API key to test the functionality, or would you prefer a mock/simulated backend for this demonstration?
+
+> [!WARNING]
+> **Styling Approach:** I will use Vanilla CSS to create a premium, modern aesthetic without relying on TailwindCSS, as per guidelines. Please let me know if you strongly prefer Tailwind or another specific styling solution.
+
+## Proposed Architecture & Features
+
+### 1. Project Setup
+- **Framework:** React + TypeScript via Vite (`npx create-vite`).
+- **Styling:** Modular Vanilla CSS for a premium, responsive design.
+
+### 2. Core Components
+- **App State Management (`useLayoutAgent`):**
+  - `layoutState`: Holds the current layout JSON.
+  - `chatHistory`: Array of user and agent messages.
+  - `apiKey`: Stored for the LLM API calls.
+  - `isProcessing`: Loading state for LLM requests.
+- **Chat Interface:**
+  - Message list showing user instructions and agent responses.
+  - Input field for instructions (e.g., "Convert this design to 9:16").
+- **Layout Preview (Wireframe):**
+  - Renders the artboard based on the `width` and `height` properties in the JSON.
+  - Scales nodes proportionally using their absolute (`x`, `y`, `width`, `height`) or normalized (`nx`, `ny`, `nw`, `nh`) properties.
+  - Distinct rendering for images, text, and shapes.
+- **JSON Viewer:**
+  - A readable, scrollable section displaying the updated JSON in real-time.
+
+### 3. LLM Integration
+- The app will call the LLM API (e.g., Gemini API) directly from the browser (or via a lightweight local Node server if preferred, but browser fetch is simpler for a standalone tool).
+- **System Prompt:** Will instruct the LLM to act as a design layout engineer. It will receive the user's instruction and the current JSON state, and it must output the *fully updated JSON* taking into account proportional scaling, positioning, and layout principles (e.g., "9:16" means artboard becomes 1080x1920, and elements need repositioning).
+- **JSON Mode:** Will utilize the LLM's JSON response mode to ensure parsable outputs.
+
+## Verification Plan
+
+### Manual Verification
+1. **Chat Interaction:** Enter commands like "Convert this design to 9:16" or "Keep the product large".
+2. **JSON Updates:** Verify that the JSON output accurately reflects changes in canvas size, positioning, and element scaling.
+3. **Wireframe Preview:** Observe the visual wireframe to ensure elements don't overlap undesirably and the layout looks structurally sound based on the prompt.
+4. **Follow-up Handling:** Issue subsequent commands (e.g., "Move the headline to the top") to verify the LLM builds upon the *updated* JSON state.

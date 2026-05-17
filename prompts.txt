@@ -1,0 +1,28 @@
+Here is the link to generate your Google Gemini API Key:
+https://aistudio.google.com/app/api-keys
+
+Below are some example prompts you can use to test the Chat-Based Layout Agent's layout reasoning and JSON transformation capabilities:
+
+### Aspect Ratio & Canvas Transformations
+- "Convert this design to 9:16"
+- "Change the layout to a landscape 16:9 format"
+- "Make this a square post (1:1)"
+- "Increase the canvas height by 20%"
+
+### Positional Adjustments
+- "Move the headline to the top of the canvas"
+- "Move the offer badge higher"
+- "Center the product image both horizontally and vertically"
+- "Shift all the text to the left side of the layout"
+- "Place the call to action at the absolute bottom center"
+
+### Sizing & Scaling
+- "Keep the product large and prominent"
+- "Make the headline smaller"
+- "Increase the size of the background element to cover the entire artboard"
+- "Shrink the text block by 50%"
+
+### Follow-up Instructions (Contextual Testing)
+- "Now move that same headline slightly to the right"
+- "Actually, make the product image a bit smaller than you just did"
+- "Move the badge we just adjusted back to its original position"
